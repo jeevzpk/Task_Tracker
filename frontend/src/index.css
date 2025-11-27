@@ -1,0 +1,118 @@
+/**
+ * =====================================
+ *         UI DESIGN SYSTEM
+ * =====================================
+ * 
+ * Project: Task Tracker
+ * Type: Productivity Dashboard
+ * 
+ * DESIGN PHILOSOPHY
+ * -----------------
+ * Core Principle: Professional minimalism with human-centric usability
+ * Design Style: Dark Mode First - refined, clean, distraction-free
+ * Emotion Goal: Focused productivity with calm confidence
+ * 
+ * COLOR SYSTEM (HSL FORMAT)
+ * -------------
+ * Background: 222 47% 4% - Deep charcoal base for reduced eye strain
+ * Surface: 222 40% 8% - Elevated cards and panels
+ * Border: 222 30% 14% - Subtle separation without visual noise
+ * Text Primary: 210 40% 98% - High readability white
+ * Text Muted: 217 20% 65% - Secondary information
+ * Accent: 217 91% 60% - Focus states and interactive elements
+ * Success: 142 76% 36% - Task completion
+ * Warning: 38 92% 50% - Due dates
+ * Destructive: 0 84% 60% - Delete actions
+ * 
+ * TYPOGRAPHY
+ * ----------
+ * Display: Inter, system-ui - Clean, professional sans-serif
+ * Body: Inter - Excellent readability at all sizes
+ * Mono: JetBrains Mono - Code and technical content
+ * 
+ * SPACING SYSTEM
+ * --------------
+ * Base unit: 0.25rem (4px)
+ * Scale: 4, 8, 12, 16, 24, 32, 48, 64
+ * Container max: 1280px
+ * 
+ * INTERACTIONS
+ * ------------
+ * Transitions: 150-200ms ease-in-out
+ * Hover: Subtle opacity and scale changes
+ * Focus: Visible ring with accent color
+ * Active states: Complete coverage
+ * ====================================
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 96%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 20% 93%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 217 20% 93%;
+    --muted-foreground: 217 20% 45%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 30% 88%;
+    --input: 222 30% 88%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 40% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 40% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 217 20% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 30% 14%;
+    --input: 222 30% 14%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  html {
+    @apply dark;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
